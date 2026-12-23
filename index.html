@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Private daily health, food, exercise, sleep, routine and Oracle DBA tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>My Daily Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">PERSONAL WELLNESS & ROUTINE</div><h1>My Daily Tracker</h1></div>
+  <button id="installBtn" class="ghost" hidden>Install app</button>
+</header>
+<nav class="tabs" aria-label="Main sections">
+  <button class="tab active" data-tab="today">Today</button>
+  <button class="tab" data-tab="food">Food</button>
+  <button class="tab" data-tab="activity">Activity</button>
+  <button class="tab" data-tab="routine">Routine</button>
+  <button class="tab" data-tab="reports">Reports</button>
+  <button class="tab" data-tab="backup">Backup</button>
+</nav>
+<main>
+  <section id="today" class="page active">
+    <div class="datebar">
+      <button id="prevDay" class="iconbtn" aria-label="Previous day">‹</button>
+      <input id="selectedDate" type="date">
+      <button id="nextDay" class="iconbtn" aria-label="Next day">›</button>
+      <button id="todayBtn" class="small ghost">Today</button>
+    </div>
+    <div class="grid metrics">
+      <article class="metric"><span>Calories</span><strong id="kcalMetric">0</strong><small id="kcalTarget">of 1,750 kcal</small><div class="bar"><i id="kcalBar"></i></div></article>
+      <article class="metric"><span>Protein</span><strong id="proteinMetric">0 g</strong><small>Target 100–120 g</small><div class="bar"><i id="proteinBar"></i></div></article>
+      <article class="metric"><span>Steps</span><strong id="stepsMetric">0</strong><small>Target 8,000</small><div class="bar"><i id="stepsBar"></i></div></article>
+      <article class="metric"><span>Water</span><strong id="waterMetric">0 L</strong><small>Personal target</small><div class="bar"><i id="waterBar"></i></div></article>
+      <article class="metric"><span>Exercise</span><strong id="exerciseMetric">0 min</strong><small>Minutes logged</small></article>
+      <article class="metric"><span>Sleep</span><strong id="sleepMetric">—</strong><small>Hours in 24h</small></article>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <h2>Daily check-in</h2>
+        <form id="checkinForm" class="formgrid">
+          <label>Weight (kg)<input type="number" min="20" max="300" step="0.1" id="weight" placeholder="e.g. 84"></label>
+          <label>Waist at navel (cm)<input type="number" min="30" max="200" step="0.1" id="waist" placeholder="Weekly measurement"></label>
+          <label>Steps<input type="number" min="0" max="100000" step="100" id="steps" placeholder="Phone step count"></label>
+          <label>Water (litres)<input type="number" min="0" max="15" step="0.1" id="water" placeholder="e.g. 2.5"></label>
+          <label>Sleep (hours)<input type="number" min="0" max="24" step="0.25" id="sleep" placeholder="Total in 24h"></label>
+          <label>Sleep quality<select id="sleepQuality"><option value="">Choose</option><option>Good</option><option>Average</option><option>Poor</option></select></label>
+          <label>Work shift<select id="shift"><option value="Normal office">Normal office</option><option value="Night shift">Night shift</option><option value="Off / recovery">Off / recovery</option><option value="Leave">Leave</option></select></label>
+          <label>Morning puja<select id="puja"><option value="Not planned">Not planned</option><option value="Completed">Completed</option><option value="Skipped">Skipped</option></select></label>
+          <label class="wide">Notes<textarea id="dailyNotes" rows="2" placeholder="Energy, digestion, bloating, anything to note…"></textarea></label>
+          <button class="primary wide" type="submit">Save daily check-in</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Today's snapshot</h2>
+        <div class="snapshotrow"><span>Food entries</span><b id="foodCount">0</b></div>
+        <div class="snapshotrow"><span>Workouts</span><b id="workoutCount">0</b></div>
+        <div class="snapshotrow"><span>Study time</span><b id="studyTotal">0 min</b></div>
+        <div class="snapshotrow"><span>Routine tasks</span><b id="taskProgress">0 / 0</b></div>
+        <div class="snapshotrow"><span>Calories remaining</span><b id="remainingKcal">1,750 kcal</b></div>
+        <div class="snapshotrow"><span>Protein remaining to 100 g</span><b id="remainingProtein">100 g</b></div>
+        <div class="note">Targets are starting estimates. Adjust them with your clinician/dietitian if needed. The tracker does not diagnose medical conditions.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="food" class="page">
+    <div class="sectionhead"><div><h2>Food diary</h2><p>Log meals and calculate calories and protein automatically.</p></div></div>
+    <article class="card">
+      <form id="foodForm" class="formgrid">
+        <label>Meal time<input id="foodTime" type="time" value="08:00" required></label>
+        <label>Meal type<select id="mealType"><option>Breakfast</option><option>Mid-morning</option><option>Lunch</option><option>Evening snack</option><option>Dinner</option><option>Night-shift snack</option><option>Other</option></select></label>
+        <label class="wide">Food item<input id="foodName" list="foodSuggestions" placeholder="e.g. 2 medium chapati" required></label>
+        <datalist id="foodSuggestions">
+          <option value="1 medium chapati"><option value="2 medium chapati"><option value="1 cup milk tea"><option value="1 bowl dal"><option value="1 bowl vegetable sabzi"><option value="200 ml masala chaas"><option value="1 medium apple"><option value="30 g roasted chana"><option value="100 g paneer"><option value="50 g dry soy chunks"><option value="150 g plain curd"><option value="1 bowl cooked rice">
+        </datalist>
+        <label>Quantity<input id="foodQty" type="number" min="0.1" step="0.1" value="1" required></label>
+        <label>Calories per quantity<input id="foodKcal" type="number" min="0" step="1" placeholder="Enter kcal" required></label>
+        <label>Protein per quantity (g)<input id="foodProtein" type="number" min="0" step="0.1" placeholder="Enter grams" required></label>
+        <label class="wide">Notes (optional)<input id="foodNotes" placeholder="Oil, brand, recipe, portion details"></label>
+        <button class="primary wide" type="submit">Add food entry</button>
+      </form>
+      <p class="muted tiny">Food values vary by recipe and portion. Enter values from package labels or a reliable nutrition source; suggestions are names only and do not auto-assume nutrition values.</p>
+    </article>
+    <article class="card">
+      <div class="cardtitle"><h2>Meals logged</h2><span id="foodTotals" class="pill">0 kcal · 0 g protein</span></div>
+      <div id="foodList" class="entrylist empty">No food entries yet.</div>
+    </article>
+  </section>
+
+  <section id="activity" class="page">
+    <div class="grid two">
+      <article class="card">
+        <h2>Exercise log</h2>
+        <form id="exerciseForm" class="formgrid">
+          <label>Activity<select id="exerciseType"><option>Brisk walking</option><option>Strength training</option><option>Stretching / mobility</option><option>Cycling</option><option>Yoga</option><option>Other</option></select></label>
+          <label>Duration (minutes)<input id="exerciseMinutes" type="number" min="1" max="600" required></label>
+          <label class="wide">Details<input id="exerciseDetails" placeholder="e.g. squats 3×12, push-ups 2×10"></label>
+          <button class="primary wide" type="submit">Add exercise</button>
+        </form>
+        <div id="exerciseList" class="entrylist empty">No exercise logged yet.</div>
+      </article>
+      <article class="card">
+        <h2>Oracle DBA study</h2>
+        <form id="studyForm" class="formgrid">
+          <label class="wide">Topic<input id="studyTopic" placeholder="e.g. RMAN restore and recovery" required></label>
+          <label>Duration (minutes)<input id="studyMinutes" type="number" min="1" max="600" required></label>
+          <label>Type<select id="studyType"><option>Learning</option><option>Hands-on lab</option><option>Revision</option><option>Interview preparation</option></select></label>
+          <label class="wide">Notes<input id="studyNotes" placeholder="What did you learn or practise?"></label>
+          <button class="primary wide" type="submit">Add study session</button>
+        </form>
+        <div id="studyList" class="entrylist empty">No study sessions yet.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="routine" class="page">
+    <article class="card">
+      <div class="cardtitle"><div><h2>Daily routine checklist</h2><p class="muted">Tick what you completed. Your date-specific checklist is saved.</p></div><button id="resetTasks" class="small ghost">Reset today</button></div>
+      <div id="taskList" class="tasks"></div>
+      <form id="customTaskForm" class="inlineform"><input id="customTask" placeholder="Add your own task"><button class="primary" type="submit">Add</button></form>
+    </article>
+    <article class="card">
+      <h2>Shift and schedule reference</h2>
+      <div class="schedule">
+        <h3>Normal office day</h3>
+        <p><b>5:30 AM</b> wake · <b>6:00–7:00 AM</b> puja on puja days or exercise on non-puja days · <b>7:00 AM</b> commute · <b>8 AM–5 PM</b> office · <b>6 PM</b> home · <b>6:20–6:50 PM</b> walk · <b>7:30 PM</b> dinner · <b>8–9 PM</b> Oracle study · <b>10 PM</b> sleep.</p>
+        <h3>Night-shift day</h3>
+        <p><b>8:30–9:30 AM</b> commute home · <b>9:45–10:45 AM</b> puja · <b>11 AM–5:30 PM</b> main sleep · <b>6 PM</b> light movement · <b>8:30 PM</b> commute · <b>9:30 PM–8:30 AM</b> shift. Add a pre-shift nap if possible to reach 7–9 hours of total sleep.</p>
+        <h3>Weekly study goal</h3>
+        <p>Monday–Friday: 1 hour/day. Saturday and Sunday: 2 hours/day when on a normal schedule. Night-shift and recovery days are flexible.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="reports" class="page">
+    <div class="sectionhead"><div><h2>Reports</h2><p>Summaries are calculated from the entries you save on this device.</p></div></div>
+    <article class="card">
+      <div class="cardtitle"><h2>Weekly report</h2><button id="weeklyReport" class="small ghost">Refresh</button></div>
+      <div id="weeklyStats" class="reportgrid"></div>
+    </article>
+    <article class="card">
+      <div class="cardtitle"><h2>Monthly report</h2><button id="monthlyReport" class="small ghost">Refresh</button></div>
+      <div id="monthlyStats" class="reportgrid"></div>
+    </article>
+    <article class="card">
+      <h2>Weight history</h2>
+      <div id="weightHistory" class="entrylist empty">No weight entries yet.</div>
+    </article>
+  </section>
+
+  <section id="backup" class="page">
+    <article class="card">
+      <h2>Local data & daily backup</h2>
+      <p>Your entries are stored locally in this browser on this device. No account or cloud upload is used.</p>
+      <div class="backupstatus" id="backupStatus">Checking backup status…</div>
+      <div class="actions">
+        <button id="backupNow" class="primary">Create backup file</button>
+        <button id="exportCsv" class="ghost">Export CSV</button>
+        <label class="filebutton ghost">Restore backup<input id="restoreFile" type="file" accept="application/json,.json"></label>
+      </div>
+      <p class="muted tiny">Daily local snapshots are created when you open the app on a new calendar day. For a true device-independent backup, tap “Create backup file” and save the JSON file to a safe location. Browser storage can be cleared by Android or browser settings.</p>
+    </article>
+    <article class="card">
+      <h2>Targets and preferences</h2>
+      <form id="settingsForm" class="formgrid">
+        <label>Daily calorie target<input id="targetKcal" type="number" min="800" max="5000" step="50"></label>
+        <label>Daily protein target (g)<input id="targetProtein" type="number" min="20" max="250"></label>
+        <label>Daily step target<input id="targetSteps" type="number" min="1000" max="30000" step="500"></label>
+        <label>Daily water target (L)<input id="targetWater" type="number" min="0.5" max="8" step="0.1"></label>
+        <button class="primary wide" type="submit">Save targets</button>
+      </form>
+      <p class="muted tiny">Starting defaults: 1,750 kcal, 100 g protein minimum, 8,000 steps and 2.5 L water. These are editable goals, not medical prescriptions.</p>
+    </article>
+    <article class="card dangerzone">
+      <h2>Data management</h2>
+      <button id="clearData" class="danger">Delete all tracker data</button>
+      <p class="muted tiny">This cannot be undone. Export a backup first if you want to keep your records.</p>
+    </article>
+  </section>
+</main>
+<footer>Private local tracker · Use your browser menu to install it on your home screen.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
